@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY
@@ -3335,6 +3335,32 @@ function App() {
                         )}
                       </section>
 
+                      {/* RECENT REVIEWS */}
+                      <section className="mt-10">
+                        <SectionHeading
+                          title="RECENT REVIEWS"
+                          onMore={() =>
+                            profileNavigate('diary')
+                          }
+                        />
+
+                        {reviews.length ? (
+                          reviews
+                            .slice(0, 4)
+                            .map((film) => (
+                              <DiaryRow
+                                key={film.id}
+                                film={film}
+                                onOpen={openFilm}
+                              />
+                            ))
+                        ) : (
+                          <p className="py-5 text-xs text-zinc-400">
+                            No reviews yet.
+                          </p>
+                        )}
+                      </section>
+
                       {/* ACTIVITY LOG */}
                       <section className="mt-10">
                         <SectionHeading
@@ -3358,32 +3384,6 @@ function App() {
                         ) : (
                           <p className="py-5 text-xs text-zinc-400">
                             No activity yet.
-                          </p>
-                        )}
-                      </section>
-
-                      {/* RECENT REVIEWS */}
-                      <section className="mt-10">
-                        <SectionHeading
-                          title="RECENT REVIEWS"
-                          onMore={() =>
-                            profileNavigate('diary')
-                          }
-                        />
-
-                        {reviews.length ? (
-                          reviews
-                            .slice(0, 4)
-                            .map((film) => (
-                              <DiaryRow
-                                key={film.id}
-                                film={film}
-                                onOpen={openFilm}
-                              />
-                            ))
-                        ) : (
-                          <p className="py-5 text-xs text-zinc-400">
-                            No reviews yet.
                           </p>
                         )}
                       </section>
