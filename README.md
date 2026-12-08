@@ -1,92 +1,103 @@
-
 # keton
 
-*A personal space for the films you watch, love, and remember.*
+*İzlediğin, sevdiğin ve hatırlamak istediğin filmler için kişisel bir alan.*
 
-Keton is a minimalist movie diary website where users can discover films, track their watch history, rate movies, write reviews, and organize their personal collections.
+**Keton**, kullanıcıların filmleri keşfedebildiği, izledikleri filmleri kaydedebildiği, puanlayabildiği, yorum yazabildiği ve kişisel film koleksiyonlarını oluşturabildiği bir film günlüğü web uygulamasıdır.
 
-Inspired by film journaling platforms, Keton combines a dark, gothic-inspired design with an interactive movie-tracking experience.
+Film günlüğü platformlarından ilham alınarak geliştirilen Keton, minimalist ve gotik esintiler taşıyan siyah-beyaz tasarımıyla kişisel bir sinema deneyimi sunmayı amaçlamaktadır.
 
-## Live Website
+## Canlı Web Sitesi
 
-[Visit Keton](https://keton-t332.netlify.app/)
+**[Keton'u Ziyaret Et](https://keton-t332.netlify.app/)**
 
-## Preview
+## Ekran Görüntüsü
 
-![Keton Homepage](screenshots/01-home.png)
+![Keton Uygulama Görünümü](screenshots/01-home.png)
 
-## Features
+## Özellikler
 
-- Discover trending, currently playing, and top-rated movies
-- Search for films using the TMDB API
-- Add films to a personal collection
-- Rate films from one to five stars
-- Write and edit movie reviews
-- Keep a personal film diary
-- View recent activity
-- Create and manage a watchlist
-- Save favorite films and select a Top Four
-- Customize profile information and profile picture
-- Store personal data using browser LocalStorage
+- **Film Keşfetme:** Haftanın popüler filmlerini, vizyondaki yapımları ve en yüksek puanlı filmleri görüntüleme.
+- **Film Arama:** TMDB API aracılığıyla film adına göre arama yapma.
+- **Kişisel Film Koleksiyonu:** İzlenen filmleri kaydetme ve listeleme.
+- **Film Puanlama:** Filmlere 1 ile 5 yıldız arasında puan verme.
+- **Film Yorumları:** Filmler hakkında kişisel yorumlar yazma ve düzenleme.
+- **Film Günlüğü (Diary):** İzlenen filmleri tarihleriyle birlikte kaydetme.
+- **Etkinlik Geçmişi (Activity):** Film izleme ve diğer kullanıcı işlemlerini görüntüleme.
+- **İzleme Listesi (Watchlist):** Daha sonra izlenmek istenen filmleri kaydetme ve listeden çıkarma.
+- **Favoriler (Favorites):** Beğenilen filmleri favorilere ekleme ve en sevilen dört filmi belirleme.
+- **Kişiselleştirilebilir Profil:** Profil fotoğrafı, kullanıcı adı, biyografi ve web sitesi bilgilerini düzenleme.
+- **Yerel Veri Saklama:** Kullanıcı verilerini tarayıcının LocalStorage alanında saklama.
 
-## CRUD Operations
+## CRUD İşlemleri
 
-Keton demonstrates the four basic CRUD operations required for the JavaScript Web Development project.
+Keton, JavaScript Web Geliştirme proje yönergesinde istenen dört temel CRUD işlemini gerçekleştirmektedir.
 
-| Operation | Example |
-| --- | --- |
-| Create | Add films to a personal collection |
-| Read | Display and browse saved films |
-| Update | Edit film ratings, reviews, and profile details |
-| Delete | Remove films from the collection |
+| İşlem | Açıklama |
+|---|---|
+| **CREATE (Ekleme)** | Kullanıcının izleme listesine veya film koleksiyonuna yeni film eklemesi |
+| **READ (Listeleme)** | Kaydedilen filmlerin ve kullanıcı bilgilerinin görüntülenmesi |
+| **UPDATE (Güncelleme)** | Film puanlarının, yorumların ve profil bilgilerinin değiştirilmesi |
+| **DELETE (Silme)** | Filmlerin izleme listesinden veya koleksiyondan çıkarılması |
 
-## Technologies Used
+Bu işlemler, kullanıcı tarafından gerçekleştirilen değişikliklerin LocalStorage üzerinde saklanmasıyla desteklenmektedir.
 
-- React
-- JavaScript
-- Vite
-- Tailwind CSS
-- TMDB API
-- LocalStorage
-- Git and GitHub
-- Netlify
+## Kullanılan Teknolojiler
 
-## Installation
+- **React:** Kullanıcı arayüzünün geliştirilmesi.
+- **JavaScript (ES6+):** Uygulama işlevlerinin oluşturulması.
+- **Vite:** Proje geliştirme ve derleme ortamı.
+- **Tailwind CSS:** Arayüzün tasarlanması ve stillendirilmesi.
+- **TMDB API:** Film bilgileri ve afişlerinin alınması.
+- **LocalStorage:** Kullanıcı verilerinin tarayıcıda saklanması.
+- **Git ve GitHub:** Sürüm kontrolü ve kaynak kodların paylaşılması.
+- **Netlify:** Web uygulamasının yayımlanması.
 
-1. Clone the repository:
+## Kurulum ve Çalıştırma
 
-    git clone https://github.com/btolingblouord/keton.git
+Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz.
 
-2. Open the project folder:
+**1. GitHub deposunu klonlayın:**
 
-    cd keton
+`git clone https://github.com/btolingblouord/keton.git`
 
-3. Install dependencies:
+**2. Proje klasörüne geçin:**
 
-    npm install
+`cd keton`
 
-4. Create a `.env.local` file and add your TMDB API key:
+**3. Gerekli bağımlılıkları yükleyin:**
 
-    VITE_TMDB_API_KEY=your_tmdb_api_key
+`npm install`
 
-5. Start the development server:
+**4. TMDB API anahtarını yapılandırın:**
 
-    npm run dev
+Projenin ana dizininde `.env.local` adlı bir dosya oluşturun ve aşağıdaki değişkeni ekleyin:
 
-## Data Storage
+`VITE_TMDB_API_KEY=your_tmdb_api_key`
 
-Keton uses browser LocalStorage to save personal movie collections, ratings, reviews, diary entries, favorites, and profile information.
+`your_tmdb_api_key` kısmını kendi TMDB API anahtarınızla değiştirin.
 
-Data is stored locally in the user's browser. No account or backend database is required.
+**5. Geliştirme sunucusunu başlatın:**
 
-## Movie Information
+`npm run dev`
 
-Film information and posters are provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+Terminalde gösterilen yerel adres üzerinden uygulamayı tarayıcınızda açabilirsiniz.
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+## Veri Saklama
 
-## About the Project
+Keton, kullanıcıların film koleksiyonlarını, puanlarını, yorumlarını, günlük kayıtlarını, favorilerini ve profil bilgilerini saklamak için tarayıcının **LocalStorage** özelliğini kullanmaktadır.
 
-Developed as part of a JavaScript Web Development course project.
+Uygulama, kullanıcı hesabı oluşturulmasını veya ayrı bir veritabanı kullanılmasını gerektirmemektedir.
 
-The project demonstrates React development, component-based interfaces, CRUD operations, CSS styling, API integration, LocalStorage, and deployment with GitHub and Netlify.
+Veriler kullanılan tarayıcıya özeldir. Farklı bir tarayıcıda veya cihazda açıldığında mevcut kişisel kayıtlar otomatik olarak aktarılmaz.
+
+## Film Verileri ve API
+
+Uygulamada kullanılan film bilgileri ve afişler, **[The Movie Database (TMDB)](https://www.themoviedb.org/)** üzerinden sağlanmaktadır.
+
+Bu proje TMDB API'sini kullanmaktadır ancak TMDB tarafından desteklenmemekte veya resmî olarak onaylanmamaktadır.
+
+## Proje Hakkında
+
+Keton, **JavaScript Web Geliştirme eğitimi** kapsamında hazırlanmış bir frontend uygulama projesidir.
+
+Projenin amacı; React ve JavaScript kullanarak kullanıcı etkileşimleri oluşturmak, CRUD işlemlerini uygulamak, bir API ile veri alışverişi yapmak, LocalStorage aracılığıyla verileri saklamak ve geliştirilen uygulamayı GitHub ile Netlify üzerinden yayımlamaktır.
