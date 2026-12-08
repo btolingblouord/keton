@@ -849,12 +849,12 @@ function App() {
     useState(readDiary)
 
   const [profile, setProfile] = useState(() => ({
-    name: 'Lliadin',
-    avatar: '',
-    website: '',
-    bio: '',
-    ...readSaved(PROFILE_KEY, {}),
-  }))
+  name: '',
+  avatar: '',
+  website: '',
+  bio: '',
+  ...readSaved(PROFILE_KEY, {}),
+}))
 
   const [topFour, setTopFour] = useState(() => {
     const saved = readSaved(TOP_FOUR_KEY, null)
