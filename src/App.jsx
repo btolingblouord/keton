@@ -2785,13 +2785,13 @@ function App() {
                       alt="Profile avatar"
                       className="h-full w-full object-cover"
                     />
-                  ) : (
-                    <span className="keton-serif flex h-full w-full items-center justify-center text-6xl text-white">
-                      {(profile.name || 'K')
-                        .charAt(0)
-                        .toUpperCase()}
-                    </span>
-                  )}
+                ) : (
+  <span className="keton-serif flex h-full w-full items-center justify-center text-6xl text-white">
+    {profile.name?.trim()
+      ? profile.name.trim().charAt(0).toUpperCase()
+      : null}
+  </span>
+)}
 
                   <span className="absolute inset-x-0 bottom-0 bg-black/70 py-1 text-center text-[9px] text-white opacity-0 group-hover:opacity-100">
                     CHANGE
