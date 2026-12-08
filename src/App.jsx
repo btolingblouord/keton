@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY
@@ -446,16 +446,6 @@ function ActivityRow({
     }
   )
 
-  const timeLabel =
-    !diary && watchlistedAt
-      ? ` at ${new Date(
-          watchlistedAt
-        ).toLocaleTimeString('en-GB', {
-          hour: '2-digit',
-          minute: '2-digit',
-        })}`
-      : ''
-
   const rating = diary
     ? Math.max(
         0,
@@ -849,12 +839,12 @@ function App() {
     useState(readDiary)
 
   const [profile, setProfile] = useState(() => ({
-  name: '',
-  avatar: '',
-  website: '',
-  bio: '',
-  ...readSaved(PROFILE_KEY, {}),
-}))
+    name: '',
+    avatar: '',
+    website: '',
+    bio: '',
+    ...readSaved(PROFILE_KEY, {}),
+  }))
 
   const [topFour, setTopFour] = useState(() => {
     const saved = readSaved(TOP_FOUR_KEY, null)
@@ -2785,13 +2775,28 @@ function App() {
                       alt="Profile avatar"
                       className="h-full w-full object-cover"
                     />
-                ) : (
-  <span className="keton-serif flex h-full w-full items-center justify-center text-6xl text-white">
-    {profile.name?.trim()
-      ? profile.name.trim().charAt(0).toUpperCase()
-      : null}
-  </span>
+                  ) : (
+                    <span className="keton-serif flex h-full w-full items-center justify-center text-6xl text-white">
+                      {profile.name?.trim() ? (
+  profile.name.trim().charAt(0).toUpperCase()
+) : (
+  <svg
+    width="58"
+    height="58"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#a1a1aa"
+    strokeWidth="1.3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c.5-4.5 3.2-7 8-7s7.5 2.5 8 7" />
+  </svg>
 )}
+                    </span>
+                  )}
 
                   <span className="absolute inset-x-0 bottom-0 bg-black/70 py-1 text-center text-[9px] text-white opacity-0 group-hover:opacity-100">
                     CHANGE
@@ -2807,10 +2812,11 @@ function App() {
                 />
 
                 <div className="min-w-0 flex-1">
-                  <h1 className="keton-serif break-words text-5xl leading-none sm:text-6xl">
-                    {profile.name?.trim() ||
-                      'Your profile'}
-                  </h1>
+                  {profile.name?.trim() && (
+                    <h1 className="keton-serif break-words text-5xl leading-none sm:text-6xl">
+                      {profile.name.trim()}
+                    </h1>
+                  )}
 
                   {profileWebsite && (
                     <a
@@ -4071,3 +4077,4 @@ function App() {
 }
 
 export default App
+
